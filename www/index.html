@@ -98,6 +98,7 @@ input[type=text],select{width:100%;padding:10px;border:1px solid var(--ln);borde
       <button class="btn" onclick="$('camIn').click()">📷 Take a photo</button>
       <button class="btn" onclick="$('galIn').click()">🖼️ Choose a photo</button>
       <button class="btn alt" onclick="openLibrary()">🧵 My patterns <span id="libCount"></span></button>
+      <button class="btn alt" onclick="show('tips')">💡 Tips for better patterns</button>
       <button class="btn alt" onclick="openShare()">📲 Share this app</button>
     </div>
     <div class="foot">Made by Mark Dave</div>
@@ -126,6 +127,7 @@ input[type=text],select{width:100%;padding:10px;border:1px solid var(--ln);borde
     <div class="card">
       <canvas id="prevCv"></canvas>
       <div id="prevInfo" class="muted" style="margin-top:8px;text-align:center"></div>
+      <div class="muted" style="text-align:center;font-size:13px">Press and hold the preview to compare with your photo</div>
     </div>
 
     <div class="card">
@@ -151,7 +153,10 @@ input[type=text],select{width:100%;padding:10px;border:1px solid var(--ln);borde
       <div class="row"><input type="range" id="aC" min="60" max="160" value="100"><span class="val" id="aCV"></span></div>
       <label class="f">Colour boost</label>
       <div class="row"><input type="range" id="aS" min="0" max="200" value="100"><span class="val" id="aSV"></span></div>
-      <div class="tog" style="margin-top:10px"><div>Clean up stray stitches<div class="muted">Removes lonely single stitches</div></div><input type="checkbox" id="oClean" checked></div>
+      <div class="tog" style="margin-top:10px"><div>Auto-fix photo colours<div class="muted">Removes yellow/blue light tint and fixes dark or faded photos</div></div><input type="checkbox" id="oAuto" checked></div>
+      <div class="tog"><div>Clean up stray stitches<div class="muted">Removes lonely single stitches</div></div><input type="checkbox" id="oClean" checked></div>
+      <div class="tog"><div>Merge rare colours<div class="muted">Colours used for only 1–5 stitches join the closest similar thread</div></div><input type="checkbox" id="oRare" checked></div>
+      <div class="tog"><div>Richer shadows<div class="muted">Muddy dark grey/green shadows become a deeper shade of the colour next to them</div></div><input type="checkbox" id="oShadow" checked></div>
       <div class="tog"><div>Smooth blending<div class="muted">Mixes colours for photo-like shading (more stitches to change)</div></div><input type="checkbox" id="oDith"></div>
     </div>
 
@@ -190,6 +195,7 @@ input[type=text],select{width:100%;padding:10px;border:1px solid var(--ln);borde
     <div class="body">
       <div class="card" id="sizeCard"></div>
       <div class="card"><div id="thrList"></div></div>
+      <div class="muted" style="margin:0 4px 8px">Screens show thread colours a little differently. Check against a real DMC colour card and tap <b>Swap</b> to pick a substitute.</div>
       <button class="btn" onclick="shareList()">🛒 Share shopping list</button>
       <button class="btn alt" onclick="exportPDF()">📄 Save / share PDF pattern</button>
       <div class="tog" style="border:0"><div>PDF chart in colour<div class="muted">Off = black symbols on white (saves ink)</div></div><input type="checkbox" id="pdfCol" checked></div>
@@ -204,6 +210,28 @@ input[type=text],select{width:100%;padding:10px;border:1px solid var(--ln);borde
       <button class="btn" onclick="sharePicture()">Share picture</button>
       <button class="btn alt" onclick="resetProgress()">Clear stitch progress</button>
     </div>
+  </div>
+</section>
+
+<!-- SWAP THREAD -->
+<section class="screen" id="swap">
+  <div class="bar"><button class="ib" onclick="back()">←</button><h2>Swap thread</h2></div>
+  <div class="body">
+    <div class="card" id="swapCur"></div>
+    <input type="text" id="swapSearch" placeholder="Search DMC number or name">
+    <div class="muted" style="margin:8px 4px">Closest matches first. Picking a thread already in the pattern merges the two.</div>
+    <div class="card" id="swapList"></div>
+  </div>
+</section>
+
+<!-- TIPS -->
+<section class="screen" id="tips">
+  <div class="bar"><button class="ib" onclick="back()">←</button><h2>Tips for better patterns</h2></div>
+  <div class="body">
+    <div class="card"><b>Shadows look muddy or greenish</b><p class="muted">Take the photo in good light, or raise <b>Brightness</b>. Keep <b>Auto-fix photo colours</b> and <b>Richer shadows</b> on. They swap dark greys and greens for deeper shades of the main colour.</p></div>
+    <div class="card"><b>Colours look pixelated or speckled</b><p class="muted">Lower <b>Most thread colours</b>. Keep <b>Merge rare colours</b> (threads with only 1–5 stitches) and <b>Clean up stray stitches</b> on, and turn <b>Smooth blending</b> off.</p></div>
+    <div class="card"><b>Chart symbols are hard to see over colours</b><p class="muted">On the Chart tab, use the <b>Symbols</b> view (black symbols on white) while stitching. Switch to <b>Colour</b> only to check your progress. For printing, turn off <b>PDF chart in colour</b>.</p></div>
+    <div class="card"><b>Screen colours don't match the real floss</b><p class="muted">Phone screens show colours differently. Hold a physical DMC colour card next to your threads, and use <b>Swap</b> on the Threads tab to pick a substitute.</p></div>
   </div>
 </section>
 
@@ -236,7 +264,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '1.2.0';
 const APK_URL = 'https://github.com/gnotesamsung7-hue/rolas-burda/releases/latest/download/RolasBurda.apk';
 const DMC_RAW = '3713|Salmon Very Light|FFE2E2;761|Salmon Light|FFC9C9;760|Salmon|F5ADAD;3712|Salmon Medium|F18787;3328|Salmon Dark|E36D6D;347|Salmon Very Dark|BF2D2D;353|Peach|FED7CC;352|Coral Light|FD9C97;351|Coral|E96A67;350|Coral Medium|E04848;349|Coral Dark|D21035;817|Coral Red Very Dark|BB051F;3708|Melon Light|FFCBD5;3706|Melon Medium|FFADBC;3705|Melon Dark|FF7992;3801|Melon Very Dark|E74967;666|Bright Red|E31D42;321|Red|C72B3B;304|Red Medium|B71F33;498|Red Dark|A7132B;816|Garnet|970B23;815|Garnet Medium|87071F;814|Garnet Dark|7B001B;894|Carnation Very Light|FFB2BB;893|Carnation Light|FC90A2;892|Carnation Medium|FF798C;891|Carnation Dark|FF5773;818|Baby Pink|FFDFD9;957|Geranium Pale|FDB5B5;956|Geranium|FF9191;309|Rose Dark|C12041;963|Dusty Rose Ultra Very Light|FFD7D7;3716|Dusty Rose Medium Very Light|FFBDBD;962|Dusty Rose Medium|E68A8A;961|Dusty Rose Dark|CF7373;3833|Raspberry Light|EA8699;3832|Raspberry Medium|DB556E;3831|Raspberry Dark|B32F48;777|Raspberry Very Dark|913546;819|Baby Pink Light|FFEEEB;3326|Rose Light|FBADB4;776|Pink Medium|FCB0B9;899|Rose Medium|F27688;335|Rose|EE546E;326|Rose Very Dark|B33B4B;151|Dusty Rose Very Light|F0CED4;3354|Dusty Rose Light|E4A6AC;3733|Dusty Rose|E8879B;3731|Dusty Rose Very Dark|DA6783;3350|Dusty Rose Ultra Dark|BC4365;150|Dusty Rose Ultra Very Dark|AB0249;3689|Mauve Light|FBBFC2;3688|Mauve Medium|E7A9AC;3687|Mauve|C96B70;3803|Mauve Dark|AB3357;3685|Mauve Very Dark|881531;605|Cranberry Very Light|FFC0CD;604|Cranberry Light|FFB0BE;603|Cranberry|FFA4BE;602|Cranberry Medium|E24874;601|Cranberry Dark|D1286A;600|Cranberry Very Dark|CD2F63;3806|Cyclamen Pink Light|FF8CAE;3805|Cyclamen Pink|F3478B;3804|Cyclamen Pink Dark|E02876;3609|Plum Ultra Light|F4AED5;3608|Plum Very Light|EA9CC4;3607|Plum Light|C54989;718|Plum|9C2462;917|Plum Medium|9B1359;915|Plum Dark|820043;225|Shell Pink Ultra Very Light|FFDFD5;224|Shell Pink Very Light|EBB7AF;152|Shell Pink Medium Light|E2A099;223|Shell Pink Light|CC847C;3722|Shell Pink Medium|BC6C64;3721|Shell Pink Dark|A14B51;221|Shell Pink Very Dark|883E43;778|Antique Mauve Very Light|DFB3BB;3727|Antique Mauve Light|DBA9B2;316|Antique Mauve Medium|B7737F;3726|Antique Mauve Dark|9B5B66;315|Antique Mauve Medium Dark|814952;3802|Antique Mauve Very Darkv|714149;902|Garnet Very Dark|822637;3743|Antique Violet Very Light|D7CBD3;3042|Antique Violet Light|B79DA7;3041|Antique Violet Medium|956F7C;3740|Antique Violet Dark|785762;3836|Grape Light|BA91AA;3835|Grape Medium|946083;3834|Grape Dark|72375D;154|Grape Very Dark|572433;211|Lavender Light|E3CBE3;210|Lavender Medium|C39FC3;209|Lavender Dark|A37BA7;208|Lavender Very Dark|835B8B;3837|Lavender Ultra Dark|6C3A6E;327|Violet Dark|633666;153|Violet Very Light|E6CCD9;554|Violet Light|DBB3CB;553|Violet|A3638B;552|Violet  Medium|803A6B;550|Violet Very Dark|5C184E;3747|Blue Violet Very Light|D3D7ED;341|Blue Violet Light|B7BFDD;156|Blue Violet Medium Light|A3AED1;340|Blue Violet Medium|ADA7C7;155|Blue Violet Medium Dark|9891B6;3746|Blue Violet Dark|776B98;333|Blue Violet Very Dark|5C5478;157|Cornflower Blue Very Light|BBC3D9;794|Cornflower Blue Light|8F9CC1;793|Cornflower Blue Medium|707DA2;3807|Cornflower Blue|60678C;792|Cornflower Blue Dark|555B7B;158|Cornflower Blue  Very Dark|4C526E;791|Cornflower Blue Very Dark|464563;3840|Lavender Blue Light|B0C0DA;3839|Lavender Blue Medium|7B8EAB;3838|Lavender Blue Dark|5C7294;800|Delft Blue Pale|C0CCDE;809|Delft Blue|94A8C6;799|Delft Blue Medium|748EB6;798|Delft Blue Dark|466A8E;797|Royal Blue|13477D;796|Royal Blue Dark|11416D;820|Royal Blue Very Dark|0E365C;162|Blue Ultra Very Light|DBECF5;827|Blue Very Light|BDDDED;813|Blue Light|A1C2D7;826|Blue Medium|6B9EBF;825|Blue Dark|4781A5;824|Blue Very Dark|396987;996|Electric Blue Medium|30C2EC;3843|Electric Blue|14AAD0;995|Electric Blue Dark|2696B6;3846|Turquoise Bright Light|06E3E6;3845|Turquoise Bright Medium|04C4CA;3844|Turquoise Bright Dark|12AEBA;159|Blue Gray Light|C7CAD7;160|Blue Gray Medium|999FB7;161|Blue Gray|7880A4;3756|Baby Blue Ultra Very Light|EEFCFC;775|Baby Blue Very Light|D9EBF1;3841|Baby Blue Pale|CDDFED;3325|Baby Blue Light|B8D2E6;3755|Baby Blue|93B4CE;334|Baby Blue Medium|739FC1;322|Baby Blue Dark|5A8FB8;312|Baby Blue Very Dark|35668B;803|Baby Blue Ultra Very Dark|2C597C;336|Navy Blue|253B73;823|Navy Blue Dark|213063;939|Navy Blue Very Dark|1B2853;3753|Antique Blue Ultra Very Light|DBE2E9;3752|Antique Blue Very Light|C7D1DB;932|Antique Blue Light|A2B5C6;931|Antique Blue Medium|6A859E;930|Antique Blue Dark|455C71;3750|Antique Blue Very Dark|384C5E;828|Sky Blue Very Light|C5E8ED;3761|Sky Blue Light|ACD8E2;519|Sky Blue|7EB1C8;518|Wedgewood Light|4F93A7;3760|Wedgewood Medium|3E85A2;517|Wedgewood Dark|3B768F;3842|Wedgewood Very Dark|32667C;311|Wedgewood Ultra Very Dark|1C5066;747|Peacock Blue Very Light|E5FCFD;3766|Peacock Blue Light|99CFD9;807|Peacock Blue|64ABBA;806|Peacock Blue Dark|3D95A5;3765|Peacock Blue Very Dark|347F8C;3811|Turquoise Very Light|BCE3E6;598|Turquoise Light|90C3CC;597|Turquoise|5BA3B3;3810|Turquoise Dark|488E9A;3809|Turquoise Vy Dark|3F7C85;3808|Turquoise Ultra Very Dark|366970;928|Gray Green Very Light|DDE3E3;927|Gray Green Light|BDCBCB;926|Gray Green Medium|98AEAE;3768|Gray Green Dark|657F7F;924|Gray Green Vy Dark|566A6A;3849|Teal Green Light|52B3A4;3848|Teal Green Medium|559392;3847|Teal Green Dark|347D75;964|Sea Green Light|A9E2D8;959|Sea Green Medium|59C7B4;958|Sea Green Dark|3EB6A1;3812|Sea Green Very Dark|2F8C84;3851|Green Bright Light|49B3A1;943|Green Bright Medium|3D9384;3850|Green Bright Dark|378477;993|Aquamarine Very Light|90C0B4;992|Aquamarine Light|6FAE9F;3814|Aquamarine|508B7D;991|Aquamarine Dark|477B6E;966|Jade Ultra Very Light|B9D7C0;564|Jade Very Light|A7CDAF;563|Jade Light|8FC098;562|Jade Medium|53976A;505|Jade Green|338362;3817|Celadon Green Light|99C3AA;3816|Celadon Green|65A57D;163|Celadon Green Medium|4D8361;3815|Celadon Green Dark|477759;561|Celadon Green VD|2C6A45;504|Blue Green Very Light|C4DECC;3813|Blue Green Light|B2D4BD;503|Blue Green Medium|7BAC94;502|Blue Green|5B9071;501|Blue Green Dark|396F52;500|Blue Green Very Dark|044D33;955|Nile Green Light|A2D6AD;954|Nile Green|88BA91;913|Nile Green Medium|6DAB77;912|Emerald Green Light|1B9D6B;911|Emerald Green Medium|189065;910|Emerald Green Dark|187E56;909|Emerald Green Very Dark|156F49;3818|Emerald Green Ultra Very Dark|115A3B;369|Pistachio Green Very Light|D7EDCC;368|Pistachio Green Light|A6C298;320|Pistachio Green Medium|69885A;367|Pistachio Green Dark|617A52;319|Pistachio Grn Very Dark|205F2E;890|Pistachio Grn Ultra Very Dark|174923;164|Forest Green Light|C8D8B8;989|Forest Green|8DA675;988|Forest Green Medium|738B5B;987|Forest Green Dark|587141;986|Forest Green Very Dark|405230;772|Yellow Green Very Light|E4ECD4;3348|Yellow Green Light|CCD9B1;3347|Yellow Green Medium|71935C;3346|Hunter Green|406A3A;3345|Hunter Green Dark|1B5915;895|Hunter Green Very Dark|1B5300;704|Chartreuse Bright|9ECF34;703|Chartreuse|7BB547;702|Kelly Green|47A72F;701|Green Light|3F8F29;700|Green Bright|07731B;699|Green|056517;907|Parrot Green Light|C7E666;906|Parrot Green Medium|7FB335;905|Parrot Green Dark|628A28;904|Parrot Green Very Dark|557822;472|Avocado Green Ultra Light|D8E498;471|Avocado Grn Very Light|AEBF79;470|Avocado Grn Light|94AB4F;469|Avocado Green|72843C;937|Avocado Green Medium|627133;936|Avocado Green Very Dark|4C5826;935|Avocado Green Dark|424D21;934|Avocado Grn Black|313919;523|Fern Green Light|ABB197;3053|Green Gray|9CA482;3052|Green Gray Medium|889268;3051|Green Gray Dark|5F6648;524|Fern Green Very Light|C4CDAC;522|Fern Green|969E7E;520|Fern Green Dark|666D4F;3364|Pine Green|83975F;3363|Pine Green Medium|728256;3362|Pine Green Dark|5E6B47;165|Moss Green Very Light|EFF4A4;3819|Moss Green Light|E0E868;166|Moss Green Medium Light|C0C840;581|Moss Green|A7AE38;580|Moss Green Dark|888D33;734|Olive Green Light|C7C077;733|Olive Green Medium|BCB34C;732|Olive Green|948C36;731|Olive Green Dark|938B37;730|Olive Green Very Dark|827B30;3013|Khaki Green Light|B9B982;3012|Khaki Green Medium|A6A75D;3011|Khaki Green Dark|898A58;372|Mustard Light|CCB784;371|Mustard|BFA671;370|Mustard Medium|B89D64;834|Golden Olive Very Light|DBBE7F;833|Golden Olive Light|C8AB6C;832|Golden Olive|BD9B51;831|Golden Olive Medium|AA8F56;830|Golden Olive Dark|8D784B;829|Golden Olive Very Dark|7E6B42;613|Drab Brown Very Light|DCC4AA;612|Drab Brown Light|BC9A78;611|Drab Brown|967656;610|Drab Brown Dark|796047;3047|Yellow Beige Light|E7D6C1;3046|Yellow Beige Medium|D8BC9A;3045|Yellow Beige Dark|BC966A;167|Yellow Beige Very Dark|A77C49;746|Off White|FCFCEE;677|Old Gold Very Light|F5ECCB;422|Hazelnut Brown Light|C69F7B;3828|Hazelnut Brown|B78B61;420|Hazelnut Brown Dark|A07042;869|Hazelnut Brown Very Dark|835E39;728|Topaz|E4B468;783|Topaz Medium|CE9124;782|Topaz Dark|AE7720;781|Topaz Very Dark|A26D20;780|Topaz Ultra Very Dark|94631A;676|Old Gold Light|E5CE97;729|Old Gold Medium|D0A53E;680|Old Gold Dark|BC8D0E;3829|Old Gold Vy Dark|A98204;3822|Straw Light|F6DC98;3821|Straw|F3CE75;3820|Straw Dark|DFB65F;3852|Straw Very Dark|CD9D37;445|Lemon Light|FFFB8B;307|Lemon|FDED54;973|Canary Bright|FFE300;444|Lemon Dark|FFD600;3078|Golden Yellow Very Light|FDF9CD;727|Topaz Very Light|FFF1AF;726|Topaz Light|FDD755;725|Topaz Medium Light|FFC840;972|Canary Deep|FFB515;745|Yellow Pale Light|FFE9AD;744|Yellow Pale|FFE793;743|Yellow Medium|FED376;742|Tangerine Light|FFBF57;741|Tangerine Medium|FFA32B;740|Tangerine|FF8B00;970|Pumpkin Light|F78B13;971|Pumpkin|F67F00;947|Burnt Orange|FF7B4D;946|Burnt Orange Medium|EB6307;900|Burnt Orange Dark|D15807;967|Apricot Very Light|FFDED5;3824|Apricot Light|FECDC2;3341|Apricot|FCAB98;3340|Apricot Medium|FF836F;608|Burnt Orange Bright|FD5D35;606|Orange Red Bright|FA3203;951|Tawny Light|FFE2CF;3856|Mahogany Ultra Very Light|FFD3B5;722|Orange Spice Light|F7976F;721|Orange Spice Medium|F27842;720|Orange Spice Dark|E55C1F;3825|Pumpkin Pale|FDBD96;922|Copper Light|E27323;921|Copper|C66218;920|Copper Medium|AC5414;919|Red Copper|A64510;918|Red Copper Dark|82340A;3770|Tawny Vy Light|FFEEE3;945|Tawny|FBD5BB;402|Mahogany Very Light|F7A777;3776|Mahogany Light|CF7939;301|Mahogany Medium|B35F2B;400|Mahogany Dark|8F430F;300|Mahogany Very Dark|6F2F00;3823|Yellow Ultra Pale|FFFDE3;3855|Autumn Gold Light|FAD396;3854|Autumn Gold Medium|F2AF68;3853|Autumn Gold Dark|F29746;3827|Golden Brown Pale|F7BB77;977|Golden Brown Light|DC9C56;976|Golden Brown Medium|C28142;3826|Golden Brown|AD7239;975|Golden Brown Dark|914F12;948|Peach Very Light|FEE7DA;754|Peach Light|F7CBBF;3771|Terra Cotta Ultra Very Light|F4BBA9;758|Terra Cotta Very Light|EEAA9B;3778|Terra Cotta Light|D98978;356|Terra Cotta Medium|C56A5B;3830|Terra Cotta|B95544;355|Terra Cotta Dark|984436;3777|Terra Cotta Very Dark|863022;3779|Rosewood Ultra Very Light|F8CAC8;3859|Rosewood Light|BA8B7C;3858|Rosewood Medium|964A3F;3857|Rosewood Dark|68251A;3774|Desert Sand Very Light|F3E1D7;950|Desert Sand Light|EED3C4;3064|Desert Sand|C48E70;407|Desert Sand Medium|BB8161;3773|Desert Sand Dark|B67552;3772|Desert Sand Very Dark|A06C50;632|Desert Sand Ultra Very Dark|875539;453|Shell Gray Light|D7CECB;452|Shell Gray Medium|C0B3AE;451|Shell Gray Dark|917B73;3861|Cocoa Light|A68881;3860|Cocoa|7D5D57;779|Cocoa Dark|624B45;712|Cream|FFFBEF;739|Tan Ultra Very Light|F8E4C8;738|Tan Very Light|ECCC9E;437|Tan Light|E4BB8E;436|Tan|CB9051;435|Brown Very Light|B87748;434|Brown Light|985E33;433|Brown Medium|7A451F;801|Coffee Brown Dark|653919;898|Coffee Brown Very Dark|492A13;938|Coffee Brown Ultra Dark|361F0E;3371|Black Brown|1E1108;543|Beige Brown Ultra Very Light|F2E3CE;3864|Mocha Beige Light|CBB69C;3863|Mocha Beige Medium|A4835C;3862|Mocha Beige Dark|8A6E4E;3031|Mocha Brown Very Dark|4B3C2A;B5200|Snow White|FFFFFF;Blanc|White|FCFBF8;3865|Winter White|F9F7F1;Ecru|Ecru|F0EADA;822|Beige Gray Light|E7E2D3;644|Beige Gray Medium|DDD8CB;642|Beige Gray Dark|A49878;640|Beige Gray Very Dark|857B61;3787|Brown Gray Dark|625D50;3021|Brown Gray Very Dark|4F4B41;3024|Brown Gray Very Light|EBEAE7;3023|Brown Gray Light|B1AA97;3022|Brown Gray Medium|8E9078;535|Ash Gray Very Light|636458;3033|Mocha Brown Very Light|E3D8CC;3782|Mocha Brown Light|D2BCA6;3032|Mocha Brown Medium|B39F8B;3790|Beige Gray Ultra Dark|7F6A55;3781|Mocha Brown Dark|6B5743;3866|Mocha Brown Ultra Very Light|FAF6F0;842|Beige Brown Very Light|D1BAA1;841|Beige Brown Light|B69B7E;840|Beige Brown Medium|9A7C5C;839|Beige Brown Dark|675541;838|Beige Brown Very Dark|594937;3072|Beaver Gray Very Light|E6E8E8;648|Beaver Gray Light|BCB4AC;647|Beaver Gray Medium|B0A69C;646|Beaver Gray Dark|877D73;645|Beaver Gray Very Dark|6E655C;844|Beaver Gray Ultra Dark|484848;762|Pearl Gray Very Light|ECECEC;415|Pearl Gray|D3D3D6;318|Steel Gray Light|ABABAB;414|Steel Gray Dark|8C8C8C;168|Pewter Very Light|D1D1D1;169|Pewter Light|848484;317|Pewter Gray|6C6C6C;413|Pewter Gray Dark|565656;3799|Pewter Gray Very Dark|424242;310|Black|000000;01|White Tin|E3E3E6;02|Tin|D7D7D8;03|Tin Medium|B8B8BB;04|Tin Dark|AEAEB1;05|Driftwood Light|E3CCBE;06|Driftwood Medium Light|DCC6B8;07|Driftwood|8F7B6E;08|Driftwood Dark|6A5046;09|Cocoa Very Dark|55200E;10|Tender Green Very Light|EDFED9;11|Tender Green Light|E2EDB5;12|Tender Green|CDD99A;13|Nile Green Medium Light|BFF6E0;14|Apple Green Pale|D0FBB2;15|Apple Green|D1EDA4;16|Chartreuse Light|C9C258;17|Yellow Plum Light|E5E272;18|Yellow Plum|D9D56D;19|Autumn Gold medium Light|F7C95F;20|Shrimp|F7AF93;21|Alizarin Light|D79982;22|Alizarin|BC604E;23|Apple Blossom|EDE2ED;24|White Lavender|E0D7EE;25|Lavender Ultra Light|DAD2E9;26|Lavender Pale|D7CAE6;27|White Violet|F0EEF9;28|Eggplant Medium Light|9086A9;29|Eggplant|674076;30|Blueberry Medium Light|7D77A5;31|Blueberry|50518D;32|Blueberry Dark|4D2E8A;33|Fuschia|9C599E;34|Fuschia Dark|7D3064;35|Fuschia Very Dark|46052D';
 
@@ -452,15 +480,52 @@ function settingLabels() {
   $('aBV').textContent = $('aB').value + '%'; $('aCV').textContent = $('aC').value + '%'; $('aSV').textContent = $('aS').value + '%';
 }
 ['sW', 'sK', 'aB', 'aC', 'aS'].forEach(id => $(id).addEventListener('input', () => { settingLabels(); schedulePreview(); }));
-['sCt', 'sSt', 'oClean', 'oDith'].forEach(id => $(id).addEventListener('change', schedulePreview));
+['sCt', 'sSt', 'oAuto', 'oClean', 'oRare', 'oShadow', 'oDith'].forEach(id => $(id).addEventListener('change', schedulePreview));
 window.addEventListener('resize', () => { if ($('setup').classList.contains('on')) drawCrop(); if ($('pattern').classList.contains('on')) { sizeChart(); drawChart(); } });
 
 /* ---------- photo -> pattern ---------- */
 function readSettings() {
   return {
     w: +$('sW').value, k: Math.min(+$('sK').value, NSYM), count: +$('sCt').value, strands: +$('sSt').value,
-    bri: +$('aB').value, con: +$('aC').value, sat: +$('aS').value, clean: $('oClean').checked, dith: $('oDith').checked
+    bri: +$('aB').value, con: +$('aC').value, sat: +$('aS').value, auto: $('oAuto').checked, clean: $('oClean').checked, rare: $('oRare').checked, shadow: $('oShadow').checked, dith: $('oDith').checked
   };
+}
+// Auto-fix, kept careful so good photos stay as they are:
+// (1) white balance only when the greyest pixels AND the whole-photo average show the same colour tint (then use the smaller correction);
+// (2) washed-out photos get more contrast around their middle tone, dark photos get brighter — without boosting colour intensity.
+function autoFix(cv) {
+  const x = cv.getContext('2d', { willReadFrequently: true }), im = x.getImageData(0, 0, cv.width, cv.height), d = im.data, n = d.length / 4;
+  const lum = i => 0.299 * d[i * 4] + 0.587 * d[i * 4 + 1] + 0.114 * d[i * 4 + 2];
+  const gains = (R, G, B) => { const m = (R + G + B) / 3; return [m / Math.max(1, R), m / Math.max(1, G), m / Math.max(1, B)]; };
+  const greyish = []; let SR = 0, SG = 0, SB = 0;
+  for (let i = 0; i < n; i++) {
+    SR += d[i * 4]; SG += d[i * 4 + 1]; SB += d[i * 4 + 2];
+    const L = lum(i); if (L > 30 && L < 240) greyish.push([Math.max(d[i * 4], d[i * 4 + 1], d[i * 4 + 2]) - Math.min(d[i * 4], d[i * 4 + 1], d[i * 4 + 2]), i]);
+  }
+  let g = [1, 1, 1];
+  if (greyish.length > 20) {
+    greyish.sort((p, q) => p[0] - q[0]);
+    let R = 0, G = 0, B = 0; const m = Math.ceil(greyish.length * 0.15);
+    for (let j = 0; j < m; j++) { const i = greyish[j][1]; R += d[i * 4]; G += d[i * 4 + 1]; B += d[i * 4 + 2]; }
+    const gg = gains(R, G, B), gw = gains(SR, SG, SB);
+    const agree = [0, 1, 2].every(j => Math.abs(gg[j] - 1) < 0.03 || Math.abs(gw[j] - 1) < 0.03 || Math.sign(gg[j] - 1) === Math.sign(gw[j] - 1));
+    if (agree) g = [0, 1, 2].map(j => Math.max(0.75, Math.min(1.35, Math.abs(gg[j] - 1) < Math.abs(gw[j] - 1) ? gg[j] : gw[j])));
+    if (g.every(v => Math.abs(v - 1) < 0.07)) g = [1, 1, 1]; // only fix clear tints
+  }
+  for (let i = 0; i < n; i++) for (let j = 0; j < 3; j++) d[i * 4 + j] = Math.min(255, d[i * 4 + j] * g[j]);
+  const Ls = new Float32Array(n); let mean = 0;
+  for (let i = 0; i < n; i++) { Ls[i] = lum(i); mean += Ls[i]; }
+  mean /= n;
+  const sorted = Float32Array.from(Ls).sort(), lo = sorted[Math.floor(n * 0.01)], hi = sorted[Math.floor(n * 0.99)];
+  let k = 1;
+  if (hi - lo < 120) k = Math.min(1.3, (mean - 5) / Math.max(1, mean - lo), (250 - mean) / Math.max(1, hi - mean));
+  k = Math.max(1, k);
+  const lift = mean < 90 ? Math.min(30, 110 - mean) : 0;
+  if (k > 1 || lift > 0) for (let i = 0; i < n; i++) {
+    const off = mean + (Ls[i] - mean) * k + lift * (1 - Ls[i] / 255) - Ls[i];
+    for (let j = 0; j < 3; j++) d[i * 4 + j] = Math.max(0, Math.min(255, d[i * 4 + j] + off));
+  }
+  x.putImageData(im, 0, 0);
 }
 function generate(S) {
   const w = S.w, h = Math.max(1, Math.round(w * crop.h / crop.w)), n = w * h;
@@ -476,7 +541,11 @@ function generate(S) {
     tx.drawImage(src, sx, sy, sw, sh, 0, 0, t.width, t.height);
     src = t; sx = 0; sy = 0; sw = t.width; sh = t.height;
   }
-  x.drawImage(src, sx, sy, sw, sh, 0, 0, w, h);
+  const raw = document.createElement('canvas'); raw.width = w; raw.height = h;
+  const rx = raw.getContext('2d', { willReadFrequently: true }); rx.imageSmoothingQuality = 'high';
+  rx.drawImage(src, sx, sy, sw, sh, 0, 0, w, h);
+  if (S.auto) autoFix(raw);
+  x.drawImage(raw, 0, 0);
   const px = x.getImageData(0, 0, w, h).data;
   const lab = new Float32Array(n * 3);
   const cache = new Map();
@@ -486,38 +555,58 @@ function generate(S) {
     if (!L) { L = srgbToLab(px[i * 4], px[i * 4 + 1], px[i * 4 + 2]); cache.set(key, L); }
     lab[i * 3] = L[0]; lab[i * 3 + 1] = L[1]; lab[i * 3 + 2] = L[2];
   }
-  // k-means (k-means++ start) in Lab
-  const K = Math.min(S.k, n);
-  let seed = 12345; const rnd = () => (seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
-  const m = Math.min(n, 20000), samp = new Int32Array(m);
-  for (let i = 0; i < m; i++) samp[i] = m === n ? i : Math.floor(rnd() * n);
-  const cen = new Float32Array(K * 3), d2 = new Float32Array(m).fill(1e9);
-  let first = samp[Math.floor(rnd() * m)];
-  cen.set(lab.subarray(first * 3, first * 3 + 3), 0);
-  for (let c = 1; c < K; c++) {
-    let tot = 0;
-    for (let i = 0; i < m; i++) {
-      const p = samp[i] * 3, q = (c - 1) * 3;
-      const d = (lab[p] - cen[q]) ** 2 + (lab[p + 1] - cen[q + 1]) ** 2 + (lab[p + 2] - cen[q + 2]) ** 2;
-      if (d < d2[i]) d2[i] = d; tot += d2[i];
-    }
-    let r = rnd() * tot, pick = samp[m - 1];
-    for (let i = 0; i < m; i++) { r -= d2[i]; if (r <= 0) { pick = samp[i]; break; } }
-    cen.set(lab.subarray(pick * 3, pick * 3 + 3), c * 3);
+  // 1) every stitch gets its closest real DMC thread (CIEDE2000)
+  const keyOf = i => ((px[i * 4] >> 2) << 12) | ((px[i * 4 + 1] >> 2) << 6) | (px[i * 4 + 2] >> 2);
+  const dmcCache = new Map(), hist = new Map(), uOf = new Int32Array(n), uLab = [], uW = [], uIdx = new Map();
+  for (let i = 0; i < n; i++) {
+    const key = keyOf(i); let d = dmcCache.get(key);
+    if (d === undefined) { d = nearestDMC(lab[i * 3], lab[i * 3 + 1], lab[i * 3 + 2]); dmcCache.set(key, d); }
+    hist.set(d, (hist.get(d) || 0) + 1);
+    let u = uIdx.get(key);
+    if (u === undefined) { u = uLab.length; uIdx.set(key, u); uLab.push([lab[i * 3], lab[i * 3 + 1], lab[i * 3 + 2]]); uW.push(0); }
+    uW[u]++; uOf[i] = u;
   }
-  const asg = new Int32Array(m), sum = new Float64Array(K * 3), cnt = new Int32Array(K);
-  for (let it = 0; it < 10; it++) {
-    sum.fill(0); cnt.fill(0);
-    for (let i = 0; i < m; i++) {
-      const p = samp[i] * 3; let best = 0, bd = 1e12;
-      for (let c = 0; c < K; c++) { const q = c * 3, d = (lab[p] - cen[q]) ** 2 + (lab[p + 1] - cen[q + 1]) ** 2 + (lab[p + 2] - cen[q + 2]) ** 2; if (d < bd) { bd = d; best = c; } }
-      asg[i] = best; cnt[best]++; sum[best * 3] += lab[p]; sum[best * 3 + 1] += lab[p + 1]; sum[best * 3 + 2] += lab[p + 2];
+  // 2) too many threads? merge away the one that changes the picture least (few stitches and a close neighbour), until within the limit
+  let palSet = [...hist.keys()];
+  if (palSet.length > S.k) {
+    const U = palSet.length, cnt = palSet.map(d => hist.get(d)), alive = new Uint8Array(U).fill(1), D = new Float32Array(U * U);
+    for (let a = 0; a < U; a++) for (let b = a + 1; b < U; b++) {
+      const p = DMC[palSet[a]].lab, q = DMC[palSet[b]].lab;
+      D[a * U + b] = D[b * U + a] = de2000(p[0], p[1], p[2], q[0], q[1], q[2]);
     }
-    for (let c = 0; c < K; c++) if (cnt[c]) { cen[c * 3] = sum[c * 3] / cnt[c]; cen[c * 3 + 1] = sum[c * 3 + 1] / cnt[c]; cen[c * 3 + 2] = sum[c * 3 + 2] / cnt[c]; }
+    for (let left = U; left > S.k; left--) {
+      let best = -1, to = -1, bc = Infinity;
+      for (let a = 0; a < U; a++) if (alive[a]) {
+        let md = Infinity, mb = -1;
+        for (let b = 0; b < U; b++) if (b !== a && alive[b] && D[a * U + b] < md) { md = D[a * U + b]; mb = b; }
+        if (cnt[a] * md < bc) { bc = cnt[a] * md; best = a; to = mb; }
+      }
+      alive[best] = 0; cnt[to] += cnt[best];
+    }
+    palSet = palSet.filter((d, i) => alive[i]);
+    // 3) refine: for each thread, try the DMC threads nearest its stitches' average colour and keep whichever matches the photo best
+    const NU = uLab.length, ua = new Int32Array(NU);
+    for (let it = 0; it < 4; it++) {
+      for (let u = 0; u < NU; u++) {
+        let bd = Infinity, bj = 0; const L = uLab[u];
+        for (let j = 0; j < palSet.length; j++) { const q = DMC[palSet[j]].lab, dd = de2000(L[0], L[1], L[2], q[0], q[1], q[2]); if (dd < bd) { bd = dd; bj = j; } }
+        ua[u] = bj;
+      }
+      let changed = false;
+      for (let j = 0; j < palSet.length; j++) {
+        const mem = []; let mL = 0, mA = 0, mB = 0, wt = 0;
+        for (let u = 0; u < NU; u++) if (ua[u] === j) { mem.push(u); mL += uLab[u][0] * uW[u]; mA += uLab[u][1] * uW[u]; mB += uLab[u][2] * uW[u]; wt += uW[u]; }
+        if (!wt) continue;
+        mL /= wt; mA /= wt; mB /= wt;
+        const cand = DMC.map((d, i) => [(d.lab[0] - mL) ** 2 + (d.lab[1] - mA) ** 2 + (d.lab[2] - mB) ** 2, i]).sort((a, b) => a[0] - b[0]).slice(0, 10).map(c => c[1]);
+        const cost = di => { const q = DMC[di].lab; let e = 0; for (const u of mem) e += uW[u] * de2000(uLab[u][0], uLab[u][1], uLab[u][2], q[0], q[1], q[2]); return e; };
+        let best = palSet[j], bc = cost(best);
+        for (const di of cand) if (di !== best && !palSet.includes(di)) { const c = cost(di); if (c < bc - 1e-6) { bc = c; best = di; } }
+        if (best !== palSet[j]) { palSet[j] = best; changed = true; }
+      }
+      if (!changed) break;
+    }
   }
-  // centroids -> DMC (CIEDE2000), drop duplicates
-  const palSet = [];
-  for (let c = 0; c < K; c++) if (cnt[c]) { const d = nearestDMC(cen[c * 3], cen[c * 3 + 1], cen[c * 3 + 2]); if (!palSet.includes(d)) palSet.push(d); }
   const pl = palSet.map(i => DMC[i].lab), P = pl.length;
   const nearestPal = (L, A, B) => { let best = 0, bd = 1e12; for (let c = 0; c < P; c++) { const d = (L - pl[c][0]) ** 2 + (A - pl[c][1]) ** 2 + (B - pl[c][2]) ** 2; if (d < bd) { bd = d; best = c; } } return best; };
   let cells = new Uint8Array(n);
@@ -531,7 +620,33 @@ function generate(S) {
         if (y + 1 < h) { if (xx > 0) e[p + (w - 1) * 3 + k] += er * 3 / 16; e[p + w * 3 + k] += er * 5 / 16; if (xx + 1 < w) e[p + (w + 1) * 3 + k] += er / 16; }
       }
     }
-  } else for (let i = 0; i < n; i++) cells[i] = nearestPal(lab[i * 3], lab[i * 3 + 1], lab[i * 3 + 2]);
+  } else {
+    const ua = uLab.map(L => { let bd = Infinity, c = 0; for (let j = 0; j < P; j++) { const d = de2000(L[0], L[1], L[2], pl[j][0], pl[j][1], pl[j][2]); if (d < bd) { bd = d; c = j; } } return c; });
+    for (let i = 0; i < n; i++) cells[i] = ua[uOf[i]];
+  }
+  if (S.shadow) {
+    // a dark, greyish thread that mostly borders one clear colour becomes a deeper shade of that colour (same hue, ~70% intensity)
+    for (let j = 0; j < P; j++) {
+      const q = DMC[palSet[j]].lab;
+      if (q[0] > 45 || q[0] < 8 || Math.hypot(q[1], q[2]) > 14) continue;
+      const votes = new Map();
+      for (let i = 0; i < n; i++) if (cells[i] === j) {
+        const y = (i / w) | 0, xx = i % w;
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+          const x2 = xx + dx, y2 = y + dy; if (x2 < 0 || y2 < 0 || x2 >= w || y2 >= h) continue;
+          const v = cells[y2 * w + x2], m = DMC[palSet[v]].lab;
+          if (v !== j && Math.hypot(m[1], m[2]) >= 20) votes.set(v, (votes.get(v) || 0) + 1);
+        }
+      }
+      let main = -1, mv = 0; votes.forEach((c, v) => { if (c > mv) { mv = c; main = v; } });
+      if (main < 0) continue;
+      const m = DMC[palSet[main]].lab;
+      let best = palSet[j], bd = Infinity;
+      DMC.forEach((d, di) => { const e = de2000(q[0], m[1] * 0.7, m[2] * 0.7, d.lab[0], d.lab[1], d.lab[2]); if (e < bd) { bd = e; best = di; } });
+      const dup = palSet.indexOf(best);
+      if (dup >= 0 && dup !== j) { for (let i = 0; i < n; i++) if (cells[i] === j) cells[i] = dup; } else palSet[j] = best;
+    }
+  }
   if (S.clean) {
     const out = cells.slice(), votes = new Int32Array(P);
     for (let y = 0; y < h; y++) for (let xx = 0; xx < w; xx++) {
@@ -545,12 +660,22 @@ function generate(S) {
     }
     cells = out;
   }
+  if (S.rare) {
+    // colours with only 1–5 stitches join the closest similar thread (very different accents like eye highlights are kept)
+    const u0 = new Int32Array(P); for (let i = 0; i < n; i++) u0[cells[i]]++;
+    const keep = [...Array(P).keys()].filter(c => u0[c] > 5), to = Int32Array.from({ length: P }, (_, c) => c);
+    for (let c = 0; c < P; c++) if (u0[c] > 0 && u0[c] <= 5) {
+      const q = DMC[palSet[c]].lab; let bd = 15;
+      for (const k of keep) { const t = DMC[palSet[k]].lab, e = de2000(q[0], q[1], q[2], t[0], t[1], t[2]); if (e < bd) { bd = e; to[c] = k; } }
+    }
+    for (let i = 0; i < n; i++) cells[i] = to[cells[i]];
+  }
   // order colours by use: most used gets the simplest symbol
   const use = new Int32Array(P); for (let i = 0; i < n; i++) use[cells[i]]++;
   const order = [...Array(P).keys()].filter(c => use[c] > 0).sort((a, b) => use[b] - use[a]);
   const remap = new Uint8Array(P); order.forEach((c, j) => remap[c] = j);
   for (let i = 0; i < n; i++) cells[i] = remap[cells[i]];
-  return { w, h, pal: order.map(c => palSet[c]), cells };
+  return { w, h, pal: order.map(c => palSet[c]), cells, photo: sm };
 }
 
 let previewT = null, previewRes = null;
@@ -564,6 +689,14 @@ function runPreview() {
   const r = previewRes;
   $('prevInfo').textContent = `${r.w} × ${r.h} stitches · ${r.pal.length} DMC colours · ${sizeText(r.w, r.h, S.count)}`;
 }
+(() => {
+  const cv = $('prevCv');
+  const showPhoto = () => { if (!previewRes) return; const x = cv.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(previewRes.photo, 0, 0, cv.width, cv.height); };
+  const showPattern = () => { if (previewRes) renderPicture(cv, previewRes, cv.width / previewRes.w); };
+  cv.addEventListener('pointerdown', showPhoto);
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(e => cv.addEventListener(e, showPattern));
+  cv.addEventListener('contextmenu', e => e.preventDefault());
+})();
 function sizeText(w, h, ct) {
   const wi = w / ct, hi = h / ct;
   return `${(wi * 2.54).toFixed(1)} × ${(hi * 2.54).toFixed(1)} cm (${wi.toFixed(1)} × ${hi.toFixed(1)} in) on ${ct}-count`;
@@ -697,13 +830,54 @@ function buildThreads() {
     const ct = document.createElement('div'); ct.className = 'ct';
     ct.innerHTML = P.skip[pi] ? 'not stitched' : `<b>${skeinsFor(use[pi], P)}</b> skein${skeinsFor(use[pi], P) > 1 ? 's' : ''}<br>${fmt(dn[pi])}/${fmt(use[pi])}`;
     r.appendChild(ct);
+    const bx = document.createElement('div'); bx.style.cssText = 'display:flex;flex-direction:column;gap:4px;flex:none';
+    const sw = document.createElement('button'); sw.className = 'skb'; sw.textContent = 'Swap'; sw.onclick = () => openSwap(pi); bx.appendChild(sw);
     const b = document.createElement('button'); b.className = 'skb'; b.textContent = P.skip[pi] ? 'Stitch it' : 'Leave as fabric';
     b.onclick = () => { P.skip[pi] = !P.skip[pi]; if (hl === pi) hl = -1; buildThreads(); buildLegend(); updateProg(); renderPicture($('picCv'), P, Math.max(2, Math.floor(900 / Math.max(P.w, P.h))), P.skip); savePatternSoon(); };
-    r.appendChild(b);
+    bx.appendChild(b); r.appendChild(bx);
     L.appendChild(r);
   });
 }
 function updateProg() { const s = stats(cur); $('progTxt').textContent = `${fmt(s.done)} / ${fmt(s.tot)} stitched (${s.tot ? Math.floor(s.done * 100 / s.tot) : 0}%)`; }
+
+/* swap a thread */
+let swapPi = -1;
+function openSwap(pi) {
+  swapPi = pi; $('swapSearch').value = '';
+  const d = DMC[cur.pal[pi]], c = $('swapCur'); c.innerHTML = ''; c.className = 'card thr';
+  c.appendChild(chipCanvas(pi, cur, 76));
+  const nm = document.createElement('div'); nm.className = 'nm'; nm.innerHTML = '<span>Replacing</span><b></b>'; nm.querySelector('b').textContent = `DMC ${d.code} · ${d.name}`; c.appendChild(nm);
+  renderSwapList(); show('swap');
+}
+function renderSwapList() {
+  const q = $('swapSearch').value.trim().toLowerCase(), cd = cur.pal[swapPi], b = DMC[cd].lab;
+  let list = DMC.map((d, i) => ({ i, e: de2000(b[0], b[1], b[2], d.lab[0], d.lab[1], d.lab[2]) })).filter(o => o.i !== cd);
+  if (q) list = list.filter(o => DMC[o.i].code.toLowerCase().startsWith(q) || DMC[o.i].name.toLowerCase().includes(q));
+  list.sort((x, y) => x.e - y.e); list = list.slice(0, q ? 60 : 15);
+  const L = $('swapList'); L.innerHTML = list.length ? '' : '<div class="muted">No DMC thread found.</div>';
+  list.forEach(o => {
+    const d = DMC[o.i], r = document.createElement('div'); r.className = 'thr';
+    const sq = document.createElement('div'); sq.style.cssText = `width:38px;height:38px;border-radius:8px;flex:none;border:1px solid #ddd;background:${d.hex}`; r.appendChild(sq);
+    const nm = document.createElement('div'); nm.className = 'nm'; nm.innerHTML = '<b></b><span></span>';
+    nm.querySelector('b').textContent = `DMC ${d.code}`; nm.querySelector('span').textContent = d.name; r.appendChild(nm);
+    const t = document.createElement('div'); t.className = 'ct';
+    t.textContent = (o.e < 3 ? 'almost the same' : o.e < 6 ? 'very close' : o.e < 12 ? 'close' : 'different') + (cur.pal.includes(o.i) ? ' · in pattern' : '');
+    r.appendChild(t); r.onclick = () => doSwap(o.i); L.appendChild(r);
+  });
+}
+$('swapSearch').addEventListener('input', renderSwapList);
+function doSwap(di) {
+  const P = cur, pi = swapPi, ex = P.pal.indexOf(di), n = P.w * P.h;
+  if (ex >= 0) {
+    for (let i = 0; i < n; i++) if (P.cells[i] === pi) P.cells[i] = ex;
+    P.pal.splice(pi, 1); P.skip.splice(pi, 1);
+    for (let i = 0; i < n; i++) if (P.cells[i] > pi) P.cells[i]--;
+    toast(`Merged into DMC ${DMC[di].code}`);
+  } else { P.pal[pi] = di; toast(`Now using DMC ${DMC[di].code}`); }
+  hl = -1; buildLegend(); buildThreads(); updateProg();
+  renderPicture($('picCv'), P, Math.max(2, Math.floor(900 / Math.max(P.w, P.h))), P.skip);
+  savePattern(); back();
+}
 
 /* chart drawing */
 const RULER = 22;
