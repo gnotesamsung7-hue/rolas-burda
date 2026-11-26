@@ -1,0 +1,6 @@
+{
+  "appId": "com.markdave.rolasburda",
+  "appName": "Rola's Burda",
+  "webDir": "www",
+  "android": { "backgroundColor": "#FFF8F0" }
+}
